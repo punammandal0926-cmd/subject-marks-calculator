@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+     body{
+        font-family:Arial, sans-serif;
+        Text-align: center;
+        margin-top: 50px;
+        background-color: aqua;
+     }   
+     input{
+        padding: 8px;
+        margin: 5px;
+        width: 100px;
+        background-attachment:scroll;
+        background-color: blanchedalmond;
+     }
+     button{
+        padding:10px 20px;
+        cursor: pointer;
+     }
+     #result{
+        margin-top:20px;
+        font-size:20px;
+        font-weight:bold;
+     }
+
+    </style>
+</head>
+<body>
+
+  <!-- Wrapped your exact structure inside a styled card container -->
+  <div class="calculator-card">
+    <h2>student grade calculation</h2> 
+    
+    <input type="number" id="m1" placeholder="subject1"><br>
+    <input type="number" id="m2" placeholder="subject2"><br>
+    <input type="number" id="m3" placeholder="subject3"><br>
+    <input type="number" id="m4" placeholder="subject4"><br>
+    <input type="number" id="m5" placeholder="subject5"><br>
+
+    <button onclick="calculateGrade()">calculate</button>
+    
+    <div id="result"></div>
+  </div>
+
+  <script>
+    // Kept your exact javascript logic 100% untouched
+    function calculateGrade() {
+      let m1 = Number(document.getElementById("m1").value);
+      let m2 = Number(document.getElementById("m2").value);
+      let m3 = Number(document.getElementById("m3").value);
+      let m4 = Number(document.getElementById("m4").value);
+      let m5 = Number(document.getElementById("m5").value);
+
+      let total = m1 + m2 + m3 + m4 + m5;
+      let percentage = total / 5;
+
+      let grade;
+
+      if (percentage >= 90) {
+        grade = "A+";
+      } else if (percentage >= 80) {
+        grade = "A";
+      } else if (percentage >= 70) {
+        grade = "B";
+      } else if (percentage >= 60) {
+        grade = "C";
+      } else if (percentage >= 40) {
+        grade = "D";
+      } else {
+        grade = "fail";
+      }
+
+      document.getElementById("result").innerHTML =
+        "total marks: " + total +
+        "<br>percentage: " + percentage.toFixed(1) + "%" +
+        "<br>grade: " + grade;
+    }
+  </script>
+  
+</body>
+</html>
